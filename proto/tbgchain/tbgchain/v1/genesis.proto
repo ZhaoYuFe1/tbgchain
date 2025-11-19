@@ -1,0 +1,17 @@
+syntax = "proto3";
+package tbgchain.tbgchain.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "tbgchain/tbgchain/v1/params.proto";
+
+option go_package = "tbgchain/x/tbgchain/types";
+
+// GenesisState defines the tbgchain module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}

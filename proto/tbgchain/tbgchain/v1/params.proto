@@ -1,0 +1,13 @@
+syntax = "proto3";
+package tbgchain.tbgchain.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "tbgchain/x/tbgchain/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "tbgchain/x/tbgchain/Params";
+  option (gogoproto.equal) = true;
+}
