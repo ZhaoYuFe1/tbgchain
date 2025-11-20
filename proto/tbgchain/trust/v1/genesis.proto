@@ -1,0 +1,17 @@
+syntax = "proto3";
+package tbgchain.trust.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "tbgchain/trust/v1/params.proto";
+
+option go_package = "tbgchain/x/trust/types";
+
+// GenesisState defines the trust module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}

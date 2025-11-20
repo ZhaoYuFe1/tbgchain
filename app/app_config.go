@@ -3,6 +3,8 @@ package app
 import (
 	_ "tbgchain/x/tbgchain/module"
 	tbgchainmoduletypes "tbgchain/x/tbgchain/types"
+	_ "tbgchain/x/trust/module"
+	trustmoduletypes "tbgchain/x/trust/types"
 	"time"
 
 	runtimev1alpha1 "cosmossdk.io/api/cosmos/app/runtime/v1alpha1"
@@ -126,6 +128,7 @@ var (
 						ibcexported.ModuleName,
 						// chain modules
 						tbgchainmoduletypes.ModuleName,
+						trustmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
 					EndBlockers: []string{
@@ -135,6 +138,7 @@ var (
 						group.ModuleName,
 						// chain modules
 						tbgchainmoduletypes.ModuleName,
+						trustmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
 					// The following is mostly only needed when ModuleName != StoreKey name.
@@ -172,6 +176,7 @@ var (
 						icatypes.ModuleName,
 						// chain modules
 						tbgchainmoduletypes.ModuleName,
+						trustmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
 				}),
@@ -271,6 +276,10 @@ var (
 			{
 				Name:   tbgchainmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&tbgchainmoduletypes.Module{}),
+			},
+			{
+				Name:   trustmoduletypes.ModuleName,
+				Config: appconfig.WrapAny(&trustmoduletypes.Module{}),
 			},
 			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},

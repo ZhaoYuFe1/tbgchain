@@ -47,6 +47,7 @@ import (
 
 	"tbgchain/docs"
 	tbgchainmodulekeeper "tbgchain/x/tbgchain/keeper"
+	trustmodulekeeper "tbgchain/x/trust/keeper"
 )
 
 const (
@@ -101,6 +102,7 @@ type App struct {
 	// simulation manager
 	sm             *module.SimulationManager
 	TbgchainKeeper tbgchainmodulekeeper.Keeper
+	TrustKeeper    trustmodulekeeper.Keeper
 }
 
 func init() {
@@ -174,6 +176,7 @@ func New(
 		&app.CircuitBreakerKeeper,
 		&app.ParamsKeeper,
 		&app.TbgchainKeeper,
+		&app.TrustKeeper,
 	); err != nil {
 		panic(err)
 	}
